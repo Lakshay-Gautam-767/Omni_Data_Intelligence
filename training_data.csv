@@ -1,0 +1,341 @@
+text,category
+"my card is declining",Payment Issue
+"payment failed on checkout",Payment Issue
+"money deducted but order not placed",Payment Issue
+"unauthorized charge on my credit card",Payment Issue
+"i want to update my billing info",Payment Issue
+"getting error code 104 during payment",Payment Issue
+"double charged for the same order",Payment Issue
+"invalid cvv entered",Payment Issue
+"bank transfer is still pending",Payment Issue
+"emi option is not showing",Payment Issue
+"promocode is not working on payment page",Payment Issue
+"wallet balance is not deducting",Payment Issue
+"why is there an extra tax charge",Payment Issue
+"my subscription auto-renewed without permission",Payment Issue
+"the invoice amount is incorrect",Payment Issue
+"my debit card got rejected at checkout",Payment Issue
+"transaction declined please check why",Payment Issue
+"paid twice for one single order",Payment Issue
+"i see a charge i never made on my statement",Payment Issue
+"need to change the card linked to my account",Payment Issue
+"upi payment is not going through",Payment Issue
+"net banking option keeps failing",Payment Issue
+"otp for payment is not coming",Payment Issue
+"gift card balance not applied at checkout",Payment Issue
+"coupon code says invalid even though it should work",Payment Issue
+"can i pay in installments for this order",Payment Issue
+"the amount shown at checkout is different from cart",Payment Issue
+"my saved card details disappeared",Payment Issue
+"payment gateway timeout error",Payment Issue
+"i was billed in the wrong currency",Payment Issue
+"please remove the autopay setup on my account",Payment Issue
+"the cashback i was promised never came",Payment Issue
+"why did you charge convenience fee without telling me",Payment Issue
+"my payment is stuck in processing state",Payment Issue
+"card expired and i need to add a new one",Payment Issue
+"i was charged but the order shows as failed",Payment Issue
+"is cash on delivery available for this order",Payment Issue
+"the gst amount looks wrong on my bill",Payment Issue
+"i got charged extra for international transaction fee",Payment Issue
+"can you waive the late payment penalty",Payment Issue
+"my prepaid balance vanished after the failed order",Payment Issue
+"split payment option is missing for this purchase",Payment Issue
+"the refund amount was credited as store credit not cash",Payment Issue
+"why is my account showing insufficient funds when i have money",Payment Issue
+"loyalty points were not applied during payment",Payment Issue
+"my payment method is not supported in my country",Payment Issue
+"i got an sms saying payment failed but money is gone",Payment Issue
+"there's a hidden processing fee i wasn't told about",Payment Issue
+"can i get an itemized breakdown of this charge",Payment Issue
+"my corporate card payment requires approval but stuck",Payment Issue
+"recurring billing charged me after i cancelled the plan",Payment Issue
+"the discount didn't reflect in the final payable amount",Payment Issue
+"i need a payment receipt for reimbursement",Payment Issue
+"card verification is taking forever",Payment Issue
+"three failed attempts and now my card is blocked",Payment Issue
+"the exchange rate applied seems incorrect",Payment Issue
+"my company's gst number isn't being accepted on invoice",Payment Issue
+"installment emi got auto debited twice this month",Payment Issue
+"paypal payment is not linking to my account",Payment Issue
+"the price changed between adding to cart and paying",Payment Issue
+"my virtual card number isn't working online",Payment Issue
+"late fee was added even though i paid on time",Payment Issue
+"the merchant category code is wrong causing bank to flag it",Payment Issue
+"i need to dispute a transaction i don't recognize",Payment Issue
+"advance payment was taken but order not confirmed",Payment Issue
+"can you split the bill between two cards",Payment Issue
+"my crypto payment isn't being detected",Payment Issue
+"the tax invoice has my old billing address",Payment Issue
+"qr code payment shows success but order not placed",Payment Issue
+"why was i charged a foreign transaction fee for a local store",Payment Issue
+"app crashed mid payment and i don't know if it went through",Technical Problem
+"forgot my password and reset link is broken",Technical Problem
+"server error 500 when i click pay",Technical Problem
+"screen frozen and not responding",Technical Problem
+"my account is locked out",Technical Problem
+"two factor authentication code not received",Technical Problem
+"the website is very slow and lagging",Technical Problem
+"i am getting a 404 page not found",Technical Problem
+"cannot connect to the database",Technical Problem
+"the ui is broken on my mobile phone",Technical Problem
+"session expired error pops up repeatedly",Technical Problem
+"unable to upload my profile picture",Technical Problem
+"the app logs me out automatically",Technical Problem
+"dark mode is not functioning properly",Technical Problem
+"the integration with third party plugin failed",Technical Problem
+"app keeps crashing every time i open it",Technical Problem
+"the search bar is not returning any results",Technical Problem
+"i can't log in even with the correct password",Technical Problem
+"the page just keeps loading forever",Technical Problem
+"my notifications stopped working suddenly",Technical Problem
+"the app is stuck on the splash screen",Technical Problem
+"cannot reset password the email never arrives",Technical Problem
+"buttons on the page are not clickable",Technical Problem
+"the app shows blank white screen",Technical Problem
+"sync between mobile and desktop isn't working",Technical Problem
+"i'm getting a captcha loop and can't proceed",Technical Problem
+"the video isn't loading on the product page",Technical Problem
+"my saved address keeps disappearing",Technical Problem
+"app update broke the login screen",Technical Problem
+"getting an internal server error constantly",Technical Problem
+"the chatbot on the site is not responding",Technical Problem
+"my filters reset every time i refresh the page",Technical Problem
+"the app is asking for permissions it shouldn't need",Technical Problem
+"keyboard doesn't show up when typing in the search box",Technical Problem
+"images are not loading on the listing page",Technical Problem
+"the website logged me into someone else's account",Technical Problem
+"push notifications are delayed by hours",Technical Problem
+"the app drains my battery extremely fast",Technical Problem
+"i can't switch between light and dark theme",Technical Problem
+"the cart icon shows wrong item count",Technical Problem
+"biometric login isn't recognizing my fingerprint",Technical Problem
+"the page layout is completely broken on safari",Technical Problem
+"error message says something went wrong with no details",Technical Problem
+"app froze during the onboarding process",Technical Problem
+"my chat history got wiped after the update",Technical Problem
+"the dropdown menu isn't opening on click",Technical Problem
+"i keep getting logged out after a few seconds",Technical Problem
+"the app isn't detecting my location correctly",Technical Problem
+"webpage crashes the entire browser tab",Technical Problem
+"two factor authentication app isn't generating codes",Technical Problem
+"the loading spinner never stops spinning",Technical Problem
+"my saved cards section throws an error when opened",Technical Problem
+"the app won't update past version 3.2",Technical Problem
+"clicking the download button does nothing",Technical Problem
+"voice search feature isn't working at all",Technical Problem
+"the site keeps redirecting me to an error page",Technical Problem
+"i can't switch language settings on the app",Technical Problem
+"the back button isn't functioning properly",Technical Problem
+"my account shows as suspended for no reason",Technical Problem
+"the live chat widget isn't loading",Technical Problem
+"app is stuck checking for updates indefinitely",Technical Problem
+"i can't paste text into the search field",Technical Problem
+"the otp screen doesn't accept any input",Technical Problem
+"my profile settings reset on their own",Technical Problem
+"scrolling is extremely laggy on the homepage",Technical Problem
+"the print invoice button throws a script error",Technical Problem
+"facial recognition login keeps failing repeatedly",Technical Problem
+"app shows i'm offline even with strong internet",Technical Problem
+"the desktop site doesn't render properly on chrome",Technical Problem
+"my wishlist items vanished after reinstalling the app",Technical Problem
+"what are the dimensions of this item",Product Inquiry
+"is this product in stock",Product Inquiry
+"does this come with a warranty",Product Inquiry
+"what is the price of this model",Product Inquiry
+"are there other colors available",Product Inquiry
+"what material is this made of",Product Inquiry
+"is this compatible with a macbook",Product Inquiry
+"do you have a size guide for this shirt",Product Inquiry
+"what is the battery life of this device",Product Inquiry
+"is this organic and eco-friendly",Product Inquiry
+"can i see the user manual before buying",Product Inquiry
+"does the starter kit include accessories",Product Inquiry
+"when will the limited edition launch",Product Inquiry
+"how heavy is the package",Product Inquiry
+"what is the difference between version 1 and 2",Product Inquiry
+"does this product support wireless charging",Product Inquiry
+"how many gb of storage does this have",Product Inquiry
+"is this suitable for sensitive skin",Product Inquiry
+"can this be used outdoors in rain",Product Inquiry
+"what age group is this toy designed for",Product Inquiry
+"is the packaging recyclable",Product Inquiry
+"does it come in a bigger size",Product Inquiry
+"what is the maximum weight this can hold",Product Inquiry
+"is assembly required for this furniture",Product Inquiry
+"how long does the battery take to fully charge",Product Inquiry
+"is this the latest version available",Product Inquiry
+"what's the difference between the pro and standard plan",Product Inquiry
+"does this have a one year guarantee",Product Inquiry
+"can i use this product with android phones",Product Inquiry
+"what is the fabric composition of this jacket",Product Inquiry
+"is this item handmade or machine made",Product Inquiry
+"does this support multiple user accounts",Product Inquiry
+"how many calories does this product have",Product Inquiry
+"is the screen scratch resistant",Product Inquiry
+"will this fit a queen size bed",Product Inquiry
+"does this require a separate adapter to use",Product Inquiry
+"what languages does this support",Product Inquiry
+"is there a vegetarian version of this product",Product Inquiry
+"how loud is this appliance during operation",Product Inquiry
+"can you tell me the exact dimensions in cm",Product Inquiry
+"is this waterproof or just water resistant",Product Inquiry
+"does it come pre-assembled",Product Inquiry
+"what's included in the box",Product Inquiry
+"is there a trial period before i commit to buying",Product Inquiry
+"can this be gift wrapped",Product Inquiry
+"what's the shelf life of this product",Product Inquiry
+"does this work without an internet connection",Product Inquiry
+"are spare parts available separately",Product Inquiry
+"what is the resolution of this camera",Product Inquiry
+"is this product certified organic",Product Inquiry
+"how many people can this tent accommodate",Product Inquiry
+"does this come with a charging cable included",Product Inquiry
+"is this product cruelty free",Product Inquiry
+"can you compare this with the other brand's model",Product Inquiry
+"what's the return policy if i don't like the fit",Product Inquiry
+"is this suitable for someone with allergies",Product Inquiry
+"does the subscription include offline access",Product Inquiry
+"how do i know which size to order",Product Inquiry
+"is this available in a left handed version",Product Inquiry
+"does the price include installation",Product Inquiry
+"what's the difference between matte and glossy finish",Product Inquiry
+"is the leather genuine or synthetic",Product Inquiry
+"can this product be customized with my name",Product Inquiry
+"how often should this filter be replaced",Product Inquiry
+"is there a discount for buying in bulk",Product Inquiry
+"does this come with a power bank",Product Inquiry
+"what's the difference between the regular and deluxe edition",Product Inquiry
+"can i use this for professional photography",Product Inquiry
+"i want a full refund",Refund Request
+"return this damaged item and get my money back",Refund Request
+"cancel my subscription and refund me",Refund Request
+"the product is wrong i need a replacement",Refund Request
+"how do i apply for a chargeback",Refund Request
+"i am not satisfied please return my money",Refund Request
+"i accidentally placed two orders cancel one",Refund Request
+"the quality is very poor refund my payment",Refund Request
+"where is my return label for the refund",Refund Request
+"the shoes do not fit properly refund requested",Refund Request
+"i changed my mind i no longer need this",Refund Request
+"when will the money reflect in my bank account",Refund Request
+"i was charged after cancellation please reimburse",Refund Request
+"the seal was broken i want an exchange or refund",Refund Request
+"your service is terrible give me a refund",Refund Request
+"i received a used product instead of new please refund",Refund Request
+"can i exchange this for a different size instead",Refund Request
+"my refund request was rejected without reason",Refund Request
+"i want to return this and get store credit instead",Refund Request
+"the item smells bad i want my money back",Refund Request
+"please cancel this order before it ships",Refund Request
+"i ordered the wrong color by mistake cancel it",Refund Request
+"it's been two weeks and i still haven't gotten my refund",Refund Request
+"the product stopped working after one day i want a refund",Refund Request
+"how many days does the refund process usually take",Refund Request
+"i want to initiate a return for this defective item",Refund Request
+"the color doesn't match what was shown online refund please",Refund Request
+"this is not what i ordered send my money back",Refund Request
+"i'd like store credit instead of a refund to my card",Refund Request
+"the item arrived expired please refund immediately",Refund Request
+"can i get a partial refund for the missing part",Refund Request
+"i want to cancel my membership and get prorated refund",Refund Request
+"the size chart was wrong so the item doesn't fit refund please",Refund Request
+"this product is counterfeit i demand a refund",Refund Request
+"please process my refund i already shipped it back",Refund Request
+"i was double billed and want one of the charges reversed",Refund Request
+"can i return this even though i opened the box",Refund Request
+"i want to cancel before the trial period ends and avoid charges",Refund Request
+"the item is missing parts i want a replacement or refund",Refund Request
+"how do i print the return shipping label",Refund Request
+"i no longer want this order please cancel and refund",Refund Request
+"the product photos were misleading i want my money back",Refund Request
+"can you expedite my refund it's been too long",Refund Request
+"i was charged a restocking fee i wasn't told about",Refund Request
+"this doesn't work as advertised refund please",Refund Request
+"i want to dispute this order and get a full reimbursement",Refund Request
+"the warranty claim was denied i want a refund instead",Refund Request
+"can i swap this for another product of equal value",Refund Request
+"i returned the item weeks ago but no refund yet",Refund Request
+"the item was never delivered please refund my payment",Refund Request
+"i want to cancel my annual plan and get a refund for unused months",Refund Request
+"this broke within the warranty period i want it replaced free",Refund Request
+"i was overcharged compared to the listed price refund the difference",Refund Request
+"can you reverse this transaction i made by mistake",Refund Request
+"the gift i ordered arrived broken please refund or replace",Refund Request
+"i'd like to know the status of my pending refund",Refund Request
+"this subscription renewed and i want my money back immediately",Refund Request
+"i want to return the entire order not just one item",Refund Request
+"the refund was processed to a closed bank account",Refund Request
+"can i get a refund even though i used the product once",Refund Request
+"i was promised a refund on call but nothing happened",Refund Request
+"the replacement they sent is also defective i want a refund now",Refund Request
+"do you offer refunds for digital products",Refund Request
+"i want to cancel my order before payment is captured",Refund Request
+"the merchant is refusing to honor the return policy",Refund Request
+"where is my package",Delivery Issue
+"can i track my order using just the order id",Delivery Issue
+"the delivery estimate keeps changing every time i check",Delivery Issue
+"why was my order cancelled by the courier without informing me",Delivery Issue
+"is there an extra charge for delivering to a remote area",Delivery Issue
+"the package was supposed to come in original packaging but didn't",Delivery Issue
+"my order shows delivered three days ago but tracking was never updated before that",Delivery Issue
+"can the delivery be made after 7pm since i'm at work all day",Delivery Issue
+"the courier number provided doesn't connect to anyone",Delivery Issue
+"tracking status is not updating",Delivery Issue
+"order was supposed to arrive today but it is late",Delivery Issue
+"courier delivered to the wrong address",Delivery Issue
+"my shipment is lost in transit",Delivery Issue
+"the tracking says delivered but i did not get it",Delivery Issue
+"i want to change my shipping address",Delivery Issue
+"the box was crushed during delivery",Delivery Issue
+"when is the estimated time of arrival",Delivery Issue
+"customs is holding my international package",Delivery Issue
+"nobody was home and delivery failed",Delivery Issue
+"how much is the shipping cost for premium delivery",Delivery Issue
+"can i schedule the delivery for tomorrow",Delivery Issue
+"the delivery guy was very rude",Delivery Issue
+"my order is split into two shipments why",Delivery Issue
+"the courier left my package outside in the rain",Delivery Issue
+"can you redirect my parcel to a pickup point",Delivery Issue
+"the tracking link shows an invalid tracking number",Delivery Issue
+"i need same day delivery is that possible",Delivery Issue
+"the delivery partner is asking for extra cash on delivery",Delivery Issue
+"my order has been out for delivery for three days straight",Delivery Issue
+"can i pick up my order from the warehouse instead",Delivery Issue
+"the parcel was left with my neighbor without informing me",Delivery Issue
+"is there a delivery slot available this weekend",Delivery Issue
+"my order shows shipped but tracking hasn't updated in days",Delivery Issue
+"i need to add delivery instructions for the courier",Delivery Issue
+"the package arrived but it's missing some items",Delivery Issue
+"can you hold my delivery until i'm back from vacation",Delivery Issue
+"the shipping label has the wrong recipient name",Delivery Issue
+"why does international shipping take so long",Delivery Issue
+"my order got returned to sender by mistake",Delivery Issue
+"the courier never even attempted delivery today",Delivery Issue
+"can i change the delivery date to next monday",Delivery Issue
+"the tracking shows it's stuck at the same hub for a week",Delivery Issue
+"i want to know which courier service will deliver my order",Delivery Issue
+"my package was delivered to the wrong floor in my building",Delivery Issue
+"is express shipping available for this pin code",Delivery Issue
+"the delivery person didn't call before arriving",Delivery Issue
+"my order has been marked as delivered but it's been stolen",Delivery Issue
+"can you provide a different delivery time window",Delivery Issue
+"the package dimensions don't match what i ordered, did it ship wrong",Delivery Issue
+"i need to reschedule delivery to a different address temporarily",Delivery Issue
+"why is my order delayed without any update",Delivery Issue
+"the tracking page is showing an error",Delivery Issue
+"can someone else collect my package on my behalf",Delivery Issue
+"the order got stuck in customs clearance for too long",Delivery Issue
+"i was charged for express delivery but it came late",Delivery Issue
+"the courier app shows my address as undeliverable",Delivery Issue
+"how do i track multiple orders at once",Delivery Issue
+"the delivery confirmation photo isn't even my house",Delivery Issue
+"can i request signature on delivery for this order",Delivery Issue
+"my cash on delivery order was delivered without collecting payment",Delivery Issue
+"the parcel seems to have been opened before reaching me",Delivery Issue
+"is weekend delivery available in my area",Delivery Issue
+"i missed the delivery window can it be redelivered tomorrow",Delivery Issue
+"why did my order ship from a different warehouse than expected",Delivery Issue
+"the delivery status hasn't changed from out for delivery in two days",Delivery Issue
+"can you expedite shipping since it's already delayed",Delivery Issue
+"my address autofilled incorrectly and now the order is misdirected",Delivery Issue

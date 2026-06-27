@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OmniData · Core System</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --app-bg: #09090b;
+  --panel-bg: #121214;
+  --panel-border: #27272a;
+  --panel-hover: #1f1f22;
+  --primary: #6366f1; /* Neon Indigo */
+  --primary-glow: rgba(99, 102, 241, 0.3);
+  --secondary: #8b5cf6; /* Purple */
+  --text-main: #f4f4f5;
+  --text-dim: #a1a1aa;
+  --font-ui: 'Outfit', sans-serif;
+  --font-code: 'Fira Code', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--app-bg);
+  background-image: radial-gradient(#27272a 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text-main);
+  font-family: var(--font-ui);
+  min-height: 100vh;
+}
+
+/* TOP NAVBAR */
+.top-nav {
+  background: rgba(18, 18, 20, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--panel-border);
+  padding: 0 40px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.nav-logo {
+  color: var(--primary);
+  width: 28px; height: 28px;
+  filter: drop-shadow(0 0 8px var(--primary-glow));
+}
+
+.brand-wrapper { display: flex; flex-direction: column; }
+.brand-title {
+  font-size: 18px; font-weight: 700;
+  letter-spacing: 0.5px;
+  background: linear-gradient(90deg, #fff, #a1a1aa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.brand-subtitle {
+  font-size: 10px; font-family: var(--font-code);
+  color: var(--secondary); letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.nav-spacer { flex-grow: 1; }
+
+.system-status {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; font-family: var(--font-code);
+  color: #10b981; background: rgba(16, 185, 129, 0.1);
+  padding: 4px 12px; border-radius: 4px;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+.status-dot { width: 6px; height: 6px; background: #10b981; border-radius: 50%; box-shadow: 0 0 8px #10b981; }
+
+.view-toggle {
+  display: flex; background: var(--app-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px; padding: 4px; gap: 4px;
+}
+.view-btn {
+  padding: 6px 16px; border-radius: 4px;
+  border: none; background: transparent; color: var(--text-dim);
+  font-family: var(--font-ui); font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: 0.2s ease;
+}
+.view-btn.active { background: var(--panel-hover); color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+.view-btn:hover:not(.active) { color: #fff; }
+
+/* MAIN CONTAINER */
+.workspace { max-width: 1000px; margin: 0 auto; padding: 40px 20px 80px; }
+
+/* ALERT BANNER */
+.detection-alert {
+  display: none; align-items: center; gap: 16px;
+  padding: 16px 24px; border-radius: 8px;
+  margin-bottom: 24px; border-left: 4px solid;
+  background: var(--panel-bg);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.detection-alert.active { display: flex; animation: slideDown 0.3s ease; }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+.alert-icon { font-size: 28px; }
+.alert-meta { flex-grow: 1; }
+.alert-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; margin-bottom: 4px; font-weight: 600; }
+.alert-type { font-size: 18px; font-weight: 700; }
+.sys-tag { font-size: 11px; font-family: var(--font-code); padding: 4px 8px; border-radius: 4px; background: rgba(255,255,255,0.05); }
+
+/* QUERY CONSOLE */
+.query-console {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  margin-bottom: 30px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  position: relative;
+  overflow: hidden;
+}
+.query-console::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+
+.console-header { padding: 20px 24px 10px; display: flex; justify-content: space-between; align-items: center; }
+.console-title { font-size: 14px; color: var(--text-dim); font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.console-title svg { width: 16px; opacity: 0.7; }
+
+.input-area { padding: 0 24px; }
+.input-area textarea {
+  width: 100%; min-height: 100px;
+  background: #000; border: 1px solid #333;
+  border-radius: 8px; padding: 16px;
+  color: #fff; font-family: var(--font-code);
+  font-size: 14px; line-height: 1.6;
+  resize: vertical; outline: none;
+  transition: 0.3s;
+}
+.input-area textarea:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-glow); }
+.input-area textarea::placeholder { color: #444; }
+
+.console-actions {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px 20px;
+}
+.stats { font-size: 12px; font-family: var(--font-code); color: #555; }
+
+.run-btn {
+  background: var(--primary); color: #fff;
+  border: none; padding: 10px 24px;
+  border-radius: 6px; font-family: var(--font-ui);
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  transition: 0.2s; box-shadow: 0 4px 12px var(--primary-glow);
+}
+.run-btn:hover { background: #4f46e5; transform: translateY(-1px); }
+.run-btn:active { transform: translateY(1px); box-shadow: none; }
+
+/* SUGGESTIONS */
+.quick-tags {
+  padding: 0 24px 24px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+.tag-label { font-size: 11px; color: #666; font-weight: 600; text-transform: uppercase; }
+.q-tag {
+  background: transparent; border: 1px solid #333; color: var(--text-dim);
+  padding: 4px 12px; border-radius: 4px; font-size: 12px;
+  cursor: pointer; transition: 0.2s; font-family: var(--font-ui);
+}
+.q-tag:hover { border-color: var(--secondary); color: #fff; background: rgba(139, 92, 246, 0.1); }
+
+/* PROCESSING LOADER */
+.processing {
+  display: none; justify-content: center; align-items: center;
+  flex-direction: column; gap: 16px; padding: 60px 0;
+}
+.processing.active { display: flex; }
+.loader-ring {
+  width: 40px; height: 40px;
+  border: 3px solid #333; border-top-color: var(--primary);
+  border-radius: 50%; animation: spin 1s linear infinite;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+.loader-text { font-family: var(--font-code); font-size: 13px; color: var(--primary); letter-spacing: 1px; animation: pulse 1.5s infinite; }
+@keyframes pulse { 50% { opacity: 0.5; } }
+
+/* EMPTY STATE */
+.blank-state {
+  text-align: center; padding: 60px 20px;
+  background: var(--panel-bg); border: 1px dashed var(--panel-border);
+  border-radius: 12px; color: var(--text-dim);
+}
+.blank-state h3 { color: #fff; margin: 12px 0 8px; font-weight: 500; }
+.blank-state p { font-size: 14px; }
+
+/* RESULTS AREA */
+.results-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.results-meta h3 { font-size: 16px; font-weight: 500; display: flex; align-items: center; gap: 10px;}
+.badge-count { background: rgba(99, 102, 241, 0.2); color: var(--primary); padding: 2px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;}
+.search-hash { font-family: var(--font-code); font-size: 12px; color: #555; }
+
+/* DATA NODES (CARDS) */
+.data-node {
+  background: var(--panel-bg); border: 1px solid var(--panel-border);
+  border-radius: 10px; margin-bottom: 16px; transition: 0.2s;
+}
+.data-node:hover { border-color: #444; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+.node-header {
+  padding: 16px 20px; border-bottom: 1px solid var(--panel-border);
+  display: flex; align-items: center; gap: 16px; background: rgba(255,255,255,0.02);
+}
+.profile-pic {
+  width: 40px; height: 40px; background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 18px; color: #fff;
+}
+.profile-info h4 { font-size: 16px; color: #fff; margin-bottom: 2px; }
+.profile-info span { font-size: 12px; font-family: var(--font-code); color: var(--text-dim); }
+.node-badges { margin-left: auto; display: flex; gap: 8px; }
+.badge { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 4px; border: 1px solid; }
+.badge-match { background: rgba(16, 185, 129, 0.1); color: #10b981; border-color: rgba(16, 185, 129, 0.3); }
+.badge-db { background: rgba(56, 189, 248, 0.1); color: #38bdf8; border-color: rgba(56, 189, 248, 0.3); }
+
+.node-body { padding: 20px; }
+.data-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.data-item { background: #000; padding: 12px; border-radius: 6px; border: 1px solid #222; }
+.data-item.highlight { border-color: var(--primary); background: rgba(99, 102, 241, 0.05); }
+.data-key { font-size: 10px; color: #777; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; font-weight: 600;}
+.data-val { font-family: var(--font-code); font-size: 13px; color: #ddd; word-break: break-all; }
+.data-item.highlight .data-val { color: var(--primary); }
+
+.issue-block {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 16px;
+  padding: 16px; border-radius: 8px; border: 1px solid; margin-bottom: 8px; background: rgba(0,0,0,0.3);
+}
+.issue-block .icon { font-size: 24px; }
+.issue-block h5 { font-size: 10px; text-transform: uppercase; opacity: 0.7; margin-bottom: 4px; }
+.issue-block p { font-size: 16px; font-weight: 600; }
+.issue-saved { margin-left: auto; font-size: 12px; opacity: 0.8; }
+
+/* DATA TABLE (ISSUES LOG) */
+#view-logs { display: none; }
+.table-container {
+  background: var(--panel-bg); border: 1px solid var(--panel-border);
+  border-radius: 12px; overflow: hidden;
+}
+.table-header { padding: 20px 24px; border-bottom: 1px solid var(--panel-border); display: flex; justify-content: space-between; align-items: center; }
+.table-header h2 { font-size: 16px; font-weight: 500; }
+.btn-sync { background: #222; border: 1px solid #444; color: #fff; padding: 6px 16px; border-radius: 4px; font-size: 12px; cursor: pointer; transition: 0.2s; }
+.btn-sync:hover { background: #333; border-color: var(--primary); }
+
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th { padding: 14px 24px; font-size: 11px; text-transform: uppercase; color: #666; background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--panel-border); letter-spacing: 1px;}
+td { padding: 14px 24px; font-size: 13px; border-bottom: 1px solid #222; }
+tbody tr:hover { background: rgba(255,255,255,0.02); }
+.col-mono { font-family: var(--font-code); color: #888; font-size: 12px; }
+.query-text { max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-block; color: #aaa; }
+
+@media (max-width: 768px) {
+  .top-nav { padding: 0 20px; }
+  .brand-subtitle { display: none; }
+  .workspace { padding: 20px 10px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top-nav">
+  <svg class="nav-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+    <polyline points="2 17 12 22 22 17"></polyline>
+    <polyline points="2 12 12 17 22 12"></polyline>
+  </svg>
+  <div class="brand-wrapper">
+    <div class="brand-title">OmniData</div>
+    <div class="brand-subtitle">Intelligence Core v2.0</div>
+  </div>
+
+  <div class="nav-spacer"></div>
+  
+  <div class="system-status">
+    <div class="status-dot"></div>
+    DB Connected
+  </div>
+
+  <div class="view-toggle">
+    <button class="view-btn active" id="btn-search" onclick="switchMode('search')">Query</button>
+    <button class="view-btn" id="btn-logs" onclick="switchMode('logs')">System Logs</button>
+  </div>
+</header>
+
+<div class="workspace">
+
+  <!-- SEARCH VIEW -->
+  <div id="view-search">
+    
+    <!-- DYNAMIC BANNER -->
+    <div class="detection-alert" id="ui-alert">
+      <div class="alert-icon" id="alert-icon">⚠️</div>
+      <div class="alert-meta">
+        <div class="alert-title">Classification Engine</div>
+        <div class="alert-type" id="alert-value">Processing...</div>
+      </div>
+      <div>
+        <div class="sys-tag">NLP · Active</div>
+        <div class="sys-tag" id="alert-db-saved" style="margin-top:6px; display:none; background:rgba(16,185,129,0.1); color:#10b981; border:1px solid #10b981;">✔ Logged to DB</div>
+      </div>
+    </div>
+
+    <!-- MAIN SEARCH CONSOLE -->
+    <div class="query-console">
+      <div class="console-header">
+        <div class="console-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          Input Data Stream
+        </div>
+      </div>
+      
+      <div class="input-area">
+        <textarea id="q" placeholder="> Awaiting text input... (Paste user data, IDs, or complaints here)"></textarea>
+      </div>
+      
+      <div class="console-actions">
+        <span class="stats" id="txt-stats">Length: 0</span>
+        <button class="run-btn" onclick="executeSearch()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          Execute Search
+        </button>
+      </div>
+
+      <div class="quick-tags">
+        <span class="tag-label">Test Data:</span>
+        <button class="q-tag" onclick="fillData('Rahul Sharma 9876543210 payment failed card declined')">💳 Payment Error</button>
+        <button class="q-tag" onclick="fillData('Priya Singh package not delivered tracking stuck')">🚚 Logistics</button>
+        <button class="q-tag" onclick="fillData('john app keeps crashing login error 2fa not working')">⚙️ System Bug</button>
+        <button class="q-tag" onclick="fillData('Amit Kumar ABCDE1234F refund request wrong item received')">🔄 Refund</button>
+      </div>
+    </div>
+
+    <div class="processing" id="loader">
+      <div class="loader-ring"></div>
+      <div class="loader-text">QUERYING DATABASES...</div>
+    </div>
+    
+    <div id="output-area"></div>
+  </div>
+
+  <!-- LOGS VIEW -->
+  <div id="view-logs">
+    <div class="table-container">
+      <div class="table-header">
+        <h2>System Issues Log</h2>
+        <button class="btn-sync" onclick="fetchLogs()">⟳ Sync Data</button>
+      </div>
+      <div id="logs-table-wrapper">
+        <div class="blank-state" style="border:none">
+          <h3>No Data Synced</h3>
+          <p>Click Sync Data to fetch latest records.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Dark theme color mappings
+const THEME_MAP = {
+  "Payment Issue":    {icon:"💳", color:"#fbbf24", bg:"rgba(251, 191, 36, 0.1)", border:"rgba(251, 191, 36, 0.3)"},
+  "Technical Problem":{icon:"⚙️", color:"#f87171", bg:"rgba(248, 113, 113, 0.1)", border:"rgba(248, 113, 113, 0.3)"},
+  "Product Inquiry":  {icon:"📦", color:"#60a5fa", bg:"rgba(96, 165, 250, 0.1)", border:"rgba(96, 165, 250, 0.3)"},
+  "Refund Request":   {icon:"🔄", color:"#c084fc", bg:"rgba(192, 132, 252, 0.1)", border:"rgba(192, 132, 252, 0.3)"},
+  "Delivery Issue":   {icon:"🚚", color:"#34d399", bg:"rgba(52, 211, 153, 0.1)", border:"rgba(52, 211, 153, 0.3)"},
+  "Unknown":          {icon:"❓", color:"#9ca3af", bg:"rgba(156, 163, 175, 0.1)", border:"rgba(156, 163, 175, 0.3)"},
+};
+function getTheme(i){ return THEME_MAP[i] || THEME_MAP["Unknown"]; }
+
+function switchMode(mode) {
+  document.getElementById('view-search').style.display = mode === 'search' ? 'block' : 'none';
+  document.getElementById('view-logs').style.display = mode === 'logs' ? 'block' : 'none';
+  document.getElementById('btn-search').classList.toggle('active', mode === 'search');
+  document.getElementById('btn-logs').classList.toggle('active', mode === 'logs');
+  if(mode === 'logs') fetchLogs();
+}
+
+document.getElementById('q').addEventListener('input', function() {
+  document.getElementById('txt-stats').textContent = 'Length: ' + this.value.length;
+});
+document.getElementById('q').addEventListener('keydown', function(e) {
+  if((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); executeSearch(); }
+});
+
+function fillData(val) {
+  const ta = document.getElementById('q');
+  ta.value = val;
+  document.getElementById('txt-stats').textContent = 'Length: ' + val.length;
+  executeSearch();
+}
+
+async function executeSearch() {
+  const q = document.getElementById('q').value.trim();
+  if(!q) return;
+  
+  document.getElementById('loader').classList.add('active');
+  document.getElementById('output-area').innerHTML = '';
+  document.getElementById('ui-alert').classList.remove('active');
+  document.getElementById('alert-db-saved').style.display = 'none';
+  
+  try {
+    const res = await fetch('/api/lookup', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({query: q})
+    });
+    const d = await res.json();
+    
+    if(d.error && !d.customers?.length) { 
+      renderError('Connection Refused', d.error); 
+      return; 
+    }
+    
+    const issue = d.issue || "Unknown";
+    const theme = getTheme(issue);
+    
+    // Update Banner
+    const banner = document.getElementById('ui-alert');
+    banner.style.borderLeftColor = theme.color;
+    document.getElementById('alert-icon').textContent = theme.icon;
+    document.getElementById('alert-value').textContent = issue;
+    document.getElementById('alert-value').style.color = theme.color;
+    banner.classList.add('active');
+    
+    if(d.saved_issues && d.saved_issues.some(x => x)) {
+      document.getElementById('alert-db-saved').style.display = 'block';
+    }
+      
+    buildResults(d.customers || [], q, d.matched_by || [], issue, theme);
+    
+  } catch(e) {
+    renderError('Server Unreachable', 'Ensure backend is running on correct port.');
+  } finally {
+    document.getElementById('loader').classList.remove('active');
+  }
+}
+
+function buildResults(list, q, matchedBy, issue, theme) {
+  const container = document.getElementById('output-area');
+  
+  if(!list.length) {
+    container.innerHTML = `
+      <div class="blank-state">
+        <h3 style="font-size:24px">∅</h3>
+        <h3>No matches found</h3>
+        <p>System could not locate any records. Auto-classified as: <strong style="color:${theme.color}">${theme.icon} ${safeTxt(issue)}</strong></p>
+      </div>`;
+    return;
+  }
+
+  const cardsHtml = list.map((c, idx) => {
+    const nameKey = ['name','full_name','customer_name'].find(k => c[k]);
+    const name = nameKey ? c[nameKey] : 'User';
+    const idKey = ['id','customer_id','cust_id'].find(k => c[k]);
+    const subTxt = idKey ? `UUID: ${c[idKey]}` : `Index #${idx+1}`;
+    
+    const highlights = matchedBy[idx] || [];
+    
+    const issueBadge = `<span class="badge" style="color:${theme.color}; background:${theme.bg}; border-color:${theme.border}">${theme.icon} ${safeTxt(issue)}</span>`;
+    
+    const issueBlock = `
+      <div class="issue-block" style="border-color:${theme.border}">
+        <span class="icon">${theme.icon}</span>
+        <div>
+          <h5>Detected Context</h5>
+          <p style="color:${theme.color}">${safeTxt(issue)}</p>
+        </div>
+        <div class="issue-saved" style="color:#10b981">✔ Tracked</div>
+      </div>`;
+      
+    const fieldsHtml = Object.entries(c)
+      .filter(([k]) => k !== 'ISSUE')
+      .map(([k, v]) => `
+        <div class="data-item ${highlights.includes(k) ? 'highlight' : ''}">
+          <div class="data-key">${safeTxt(k)}</div>
+          <div class="data-val">${safeTxt(String(v ?? 'NULL'))}</div>
+        </div>
+      `).join('');
+      
+    return `
+      <div class="data-node">
+        <div class="node-header">
+          <div class="profile-pic">${safeTxt(name.charAt(0).toUpperCase())}</div>
+          <div class="profile-info">
+            <h4>${safeTxt(name)}</h4>
+            <span>${safeTxt(subTxt)}</span>
+          </div>
+          <div class="node-badges">
+            ${issueBadge}
+            <span class="badge badge-match">Target Matched</span>
+            <span class="badge badge-db">DB Synced</span>
+          </div>
+        </div>
+        <div class="node-body">
+          <div class="data-grid">
+            ${issueBlock}
+            ${fieldsHtml}
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+  
+  container.innerHTML = `
+    <div class="results-meta">
+      <h3>Data Nodes <span class="badge-count">${list.length}</span></h3>
+      <span class="search-hash">Hash: ${btoa(q.substring(0,10)).substring(0,8)}...</span>
+    </div>
+    ${cardsHtml}
+  `;
+}
+
+async function fetchLogs() {
+  document.getElementById('logs-table-wrapper').innerHTML = '<div class="blank-state" style="border:none"><div class="loader-ring" style="margin:0 auto"></div></div>';
+  try {
+    const res = await fetch('/api/issues');
+    const d = await res.json();
+    if(d.error) { showTableError(d.error); return; }
+    buildTable(d.issues || []);
+  } catch(e) {
+    showTableError('Backend disconnected.');
+  }
+}
+
+function buildTable(rows) {
+  if(!rows.length) {
+    document.getElementById('logs-table-wrapper').innerHTML = '<div class="blank-state" style="border:none"><h3>Zero Records</h3><p>Execute a search to populate logs.</p></div>';
+    return;
+  }
+  
+  const trs = rows.map(r => {
+    const t = getTheme(r.issue);
+    return `
+      <tr>
+        <td class="col-mono">${safeTxt(String(r.id))}</td>
+        <td class="col-mono">${safeTxt(String(r.customer_id ?? 'N/A'))}</td>
+        <td style="font-weight:500">${safeTxt(r.name)}</td>
+        <td><span class="badge" style="color:${t.color}; background:${t.bg}; border-color:${t.border}">${t.icon} ${safeTxt(r.issue)}</span></td>
+        <td><span class="query-text" title="${safeTxt(r.query_text)}">${safeTxt(r.query_text)}</span></td>
+        <td class="col-mono">${safeTxt(r.created_at)}</td>
+      </tr>`;
+  }).join('');
+  
+  document.getElementById('logs-table-wrapper').innerHTML = `
+    <table>
+      <thead>
+        <tr><th>Log ID</th><th>User ID</th><th>Identifier</th><th>Classification</th><th>Raw Input</th><th>Timestamp</th></tr>
+      </thead>
+      <tbody>${trs}</tbody>
+    </table>`;
+}
+
+function showTableError(msg) {
+  document.getElementById('logs-table-wrapper').innerHTML = `<div class="blank-state" style="border:none; color:#f87171"><h3>Data Error</h3><p>${safeTxt(msg)}</p></div>`;
+}
+function renderError(title, msg) {
+  document.getElementById('output-area').innerHTML = `<div class="blank-state" style="border-color:#f87171"><h3>${safeTxt(title)}</h3><p>${safeTxt(msg)}</p></div>`;
+}
+function safeTxt(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>
